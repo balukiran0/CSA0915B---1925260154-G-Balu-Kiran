@@ -1,0 +1,37 @@
+import java.time.LocalDateTime;
+
+public class DataTypes {
+    public static void main(String[] args) {
+        String patientId = "P101";
+        int age = 65;
+        LocalDateTime appointmentTime = LocalDateTime.of(2026, 12, 30, 10, 30);
+        int tokenNumber = 1;
+        double consultationFee = 250.50;
+        boolean paymentCompleted = false;
+
+        String[] doctors = {"Dr. Ravi", "Dr. Meena"};
+        String[][] timeSlots = {
+            {"09:00", "09:30", "10:00"},
+            {"10:00", "10:30"}
+        };
+        String[][] waitingLists = {
+            {"P101", "P103"},
+            {"P102"}
+        };
+
+        if (patientId.isBlank() || age < 0 || consultationFee < 0) {
+            System.out.println("Invalid patient data");
+            return;
+        }
+
+        System.out.println("Patient: " + patientId);
+        System.out.println("Age: " + age);
+        System.out.println("Appointment: " + appointmentTime);
+        System.out.println("Token: " + tokenNumber);
+        System.out.println("Fee: " + consultationFee);
+        System.out.println("Paid: " + paymentCompleted);
+        System.out.println("Doctor: " + doctors[0]);
+        System.out.println("First slot: " + timeSlots[0][0]);
+        System.out.println("Waiting patient: " + waitingLists[0][0]);
+    }
+}

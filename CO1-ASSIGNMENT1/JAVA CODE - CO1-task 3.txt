@@ -1,0 +1,35 @@
+public class SlotQueueLogic {
+    static String[] slots = {"09:00", "09:30", "10:00"};
+    static boolean[] booked = {true, false, false};
+
+    static String nextSlot() {
+        for (int i = 0; i < slots.length; i++) {
+            if (!booked[i]) {
+                booked[i] = true;
+                return slots[i];
+            }
+        }
+        return "No slot available";
+    }
+
+    static String nextPatient(String[] names, boolean[] emergency, boolean[] senior) {
+        for (int i = 0; i < names.length; i++)
+            if (emergency[i]) return names[i];
+
+        for (int i = 0; i < names.length; i++)
+            if (senior[i]) return names[i];
+
+        return names.length > 0 ? names[0] : "Queue is empty";
+    }
+
+    public static void main(String[] args) {
+        System.out.println("Allocated slot: " + nextSlot());
+
+        String[] patients = {"Arun", "Bala", "Chitra"};
+        boolean[] emergency = {false, true, false};
+        boolean[] senior = {true, false, false};
+
+        System.out.println("Next patient: " +
+            nextPatient(patients, emergency, senior));
+    }
+}

@@ -1,0 +1,51 @@
+class Patient {
+    String name;
+
+    Patient(String name) {
+        this.name = name;
+    }
+
+    int calculatePriority() {
+        return 1;
+    }
+}
+
+class WalkInPatient extends Patient {
+    WalkInPatient(String name) {
+        super(name);
+    }
+}
+
+class AppointmentPatient extends Patient {
+    AppointmentPatient(String name) {
+        super(name);
+    }
+
+    @Override
+    int calculatePriority() {
+        return 2;
+    }
+}
+
+class EmergencyPatient extends Patient {
+    EmergencyPatient(String name) {
+        super(name);
+    }
+
+    @Override
+    int calculatePriority() {
+        return 3;
+    }
+}
+
+public class InheritanceHierarchy {
+    public static void main(String[] args) {
+        Patient p1 = new WalkInPatient("Arun");
+        Patient p2 = new AppointmentPatient("Bala");
+        Patient p3 = new EmergencyPatient("Chitra");
+
+        System.out.println(p1.name + " priority: " + p1.calculatePriority());
+        System.out.println(p2.name + " priority: " + p2.calculatePriority());
+        System.out.println(p3.name + " priority: " + p3.calculatePriority());
+    }
+}

@@ -1,0 +1,17 @@
+public class HealthCentreAnalysis {
+    public static void main(String[] args) {
+        System.out.println("INPUTS: patient ID, name, age, doctor, appointment time, emergency status");
+        System.out.println("OUTPUTS: token, appointment confirmation, queue order, bill, daily summary");
+        System.out.println("\nCLASSES AND RESPONSIBILITIES:");
+        System.out.println("Patient - stores patient details");
+        System.out.println("Doctor - stores doctor name, speciality and fee");
+        System.out.println("Appointment - stores patient, doctor and time");
+        System.out.println("Bill - calculates consultation amount");
+        System.out.println("QueueManager - allocates tokens and selects next patient");
+        System.out.println("\nBUSINESS RULES:");
+        System.out.println("1. Every token must be unique for the day.");
+        System.out.println("2. A doctor cannot have two appointments in the same slot.");
+        System.out.println("3. Emergency patients receive highest priority.");
+        System.out.println("4. Senior citizens receive priority over normal walk-in patients.");
+    }
+}

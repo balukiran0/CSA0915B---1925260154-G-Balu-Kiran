@@ -1,0 +1,64 @@
+class Patient {
+    String id, name;
+    int age;
+
+    Patient(String id, String name) {
+        this(id, name, 0);
+    }
+
+    Patient(String id, String name, int age) {
+        if (id == null || id.isBlank() || age < 0)
+            throw new IllegalArgumentException("Invalid patient details");
+        this.id = id;
+        this.name = name;
+        this.age = age;
+    }
+}
+
+class Doctor {
+    String name, speciality;
+    double fee;
+
+    Doctor(String name, String speciality, double fee) {
+        this.name = name;
+        this.speciality = speciality;
+        this.fee = fee;
+    }
+}
+
+class Appointment {
+    Patient patient;
+    Doctor doctor;
+    String time;
+
+    Appointment(Patient patient, Doctor doctor, String time) {
+        this.patient = patient;
+        this.doctor = doctor;
+        this.time = time;
+    }
+}
+
+class Bill {
+    double amount;
+
+    Bill(double amount) {
+        this.amount = amount;
+    }
+
+    void printBill() {
+        System.out.println("Bill amount: Rs." + amount);
+    }
+}
+
+public class ClassesAndConstructors {
+    public static void main(String[] args) {
+        Patient p = new Patient("P101", "Arun", 25);
+        Doctor d = new Doctor("Dr. Meena", "General", 300);
+        Appointment a = new Appointment(p, d, "10:30 AM");
+        Bill b = new Bill(d.fee);
+
+        System.out.println(a.patient.name + " has appointment with " +
+                           a.doctor.name + " at " + a.time);
+        b.printBill();
+    }
+}

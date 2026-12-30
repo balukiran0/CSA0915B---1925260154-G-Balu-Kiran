@@ -1,0 +1,50 @@
+class Patient {
+    double calculateFee(double fee) {
+        return fee;
+    }
+
+    double calculateFee(double fee, double discount) {
+        return fee - discount;
+    }
+
+    @Override
+    public boolean equals(Object obj) {
+        if (!(obj instanceof Patient)) return false;
+        return true;
+    }
+
+    @Override
+    public int hashCode() {
+        return 1;
+    }
+}
+
+class SeniorPatient extends Patient {
+    @Override
+    double calculateFee(double fee) {
+        return fee * 0.8;
+    }
+}
+
+class EmergencyPatient extends Patient {
+    @Override
+    double calculateFee(double fee) {
+        return fee;
+    }
+}
+
+public class Polymorphism {
+    public static void main(String[] args) {
+        Patient[] patients = {
+            new SeniorPatient(),
+            new EmergencyPatient()
+        };
+
+        for (Patient p : patients)
+            System.out.println("Fee: Rs." + p.calculateFee(500));
+
+        Patient p = new Patient();
+        System.out.println("Overloaded fee: Rs." + p.calculateFee(500, 50));
+        System.out.println("Equal check: " + p.equals(new Patient()));
+    }
+}

@@ -1,0 +1,30 @@
+class PatientRecord {
+    static int registeredCount = 0;
+    static int nextToken = 1;
+
+    String name;
+    int token;
+
+    PatientRecord(String name) {
+        this.name = name;
+        token = nextToken++;
+        registeredCount++;
+    }
+
+    static void showCount() {
+        System.out.println("Registered patients: " + registeredCount);
+    }
+}
+
+public class StaticMembers {
+    public static void main(String[] args) {
+        PatientRecord p1 = new PatientRecord("Arun");
+        PatientRecord p2 = new PatientRecord("Bala");
+
+        System.out.println(p1.name + " token: " + p1.token);
+        System.out.println(p2.name + " token: " + p2.token);
+        PatientRecord.showCount();
+
+        p1 = null; // object may become eligible for garbage collection
+    }
+}
